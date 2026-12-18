@@ -1,0 +1,46 @@
+<UserControl
+    x:Class="IPtrace.WinUI3.EulaContent"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="540" Padding="0,4,14,0">
+        <StackPanel Spacing="8" MaxWidth="660">
+
+            <TextBlock TextWrapping="Wrap" LineHeight="19">This End-User License Agreement ("Agreement") is a legal agreement between you (either an individual or a single entity, referred to as "User" or "You") and the <Bold><Run>Council of Scientific &amp; Industrial Research – Structural Engineering Research Centre (CSIR-SERC)</Run></Bold>, Chennai, India ("Licensor" or "CSIR-SERC"), for the software product identified above, which includes computer software, associated media, printed materials, and online or electronic documentation (collectively, the "Software").</TextBlock>
+
+            <TextBlock TextWrapping="Wrap" LineHeight="19">By installing, accessing, copying, or otherwise using the Software, you agree to be bound by the terms of this Agreement. If you do not agree to these terms, do not install, access, or use the Software.</TextBlock>
+
+            <TextBlock Text="1. Ownership and Intellectual Property Rights" FontSize="15" FontWeight="SemiBold" Margin="0,10,0,0"/>
+            <TextBlock TextWrapping="Wrap" LineHeight="19">The Software is licensed, not sold. <Bold><Run>CSIR-SERC is the sole and exclusive owner</Run></Bold> of all right, title, and interest in and to the Software, including all source code, object code, architecture, interfaces, documentation, and all associated intellectual property rights (including copyrights, patents, trade secrets, and trademarks). All rights not expressly granted to you under this Agreement are strictly reserved by CSIR-SERC (<Bold><Run>All Rights Reserved</Run></Bold>). The Software is protected by the Indian Copyright Act, 1957, and applicable international intellectual property treaties.</TextBlock>
+
+            <TextBlock Text="2. Grant of License" FontSize="15" FontWeight="SemiBold" Margin="0,10,0,0"/>
+            <TextBlock TextWrapping="Wrap" LineHeight="19">Subject to your compliance with this Agreement, CSIR-SERC grants you a limited, non-exclusive, non-transferable, non-sublicensable, and revocable license to access and use the Software solely for its intended institutional, operational, or authorized purpose.</TextBlock>
+
+            <TextBlock Text="3. Restrictions" FontSize="15" FontWeight="SemiBold" Margin="0,10,0,0"/>
+            <TextBlock TextWrapping="Wrap">You shall <Bold><Run>not</Run></Bold>, directly or indirectly:</TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="18,0,0,0">•  Copy, reproduce, distribute, publish, sell, lease, rent, lend, or sublicense the Software to any third party without prior written permission from CSIR-SERC.</TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="18,0,0,0">•  Modify, adapt, translate, or create derivative works based upon the Software.</TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="18,0,0,0">•  Reverse engineer, decompile, disassemble, or otherwise attempt to derive the source code or underlying algorithms of the Software.</TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="18,0,0,0">•  Remove, alter, or obscure any copyright, trademark, license, or other proprietary notices displayed within the Software or its documentation.</TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="18,0,0,0">•  Use the Software in any manner that violates applicable laws, institutional IT security policies, or the Information Technology Act, 2000.</TextBlock>
+
+            <TextBlock Text="4. Disclaimer of Warranties" FontSize="15" FontWeight="SemiBold" Margin="0,10,0,0"/>
+            <TextBlock TextWrapping="Wrap" LineHeight="19">The Software is provided on an <Bold><Run>"AS IS"</Run></Bold> and <Bold><Run>"AS AVAILABLE"</Run></Bold> basis, without warranty of any kind. To the maximum extent permitted by applicable law, CSIR-SERC disclaims all warranties, whether express, implied, or statutory, including but not limited to implied warranties of merchantability, fitness for a particular purpose, accuracy, and non-infringement. CSIR-SERC does not warrant that the Software will be uninterrupted, error-free, or completely secure.</TextBlock>
+
+            <TextBlock Text="5. Limitation of Liability" FontSize="15" FontWeight="SemiBold" Margin="0,10,0,0"/>
+            <TextBlock TextWrapping="Wrap" LineHeight="19">In no event shall CSIR-SERC, its Director, scientists, officers, or employees be liable for any direct, indirect, incidental, special, consequential, or punitive damages (including loss of data, revenue, or business interruption) arising out of or in connection with the use or inability to use the Software, even if advised of the possibility of such damages.</TextBlock>
+
+            <TextBlock Text="6. Termination" FontSize="15" FontWeight="SemiBold" Margin="0,10,0,0"/>
+            <TextBlock TextWrapping="Wrap" LineHeight="19">This Agreement is effective until terminated. Your rights under this Agreement will terminate automatically without notice if you fail to comply with any of its terms. Upon termination, you must immediately cease all use of the Software and destroy all copies (full or partial) in your possession or control.</TextBlock>
+
+            <TextBlock Text="7. Governing Law and Jurisdiction" FontSize="15" FontWeight="SemiBold" Margin="0,10,0,0"/>
+            <TextBlock TextWrapping="Wrap" LineHeight="19">This Agreement shall be governed by and construed in accordance with the laws of <Bold><Run>India</Run></Bold>. Any disputes arising out of or in connection with this Agreement shall be subject to the exclusive jurisdiction of the competent courts in <Bold><Run>Chennai, Tamil Nadu, India</Run></Bold>.</TextBlock>
+
+            <TextBlock Text="8. Contact Information" FontSize="15" FontWeight="SemiBold" Margin="0,10,0,0"/>
+            <TextBlock TextWrapping="Wrap">For licensing inquiries, permissions, or support, please contact:</TextBlock>
+            <TextBlock FontWeight="SemiBold"><Bold><Run>Director, CSIR-SERC</Run></Bold></TextBlock>
+            <TextBlock>CSIR Campus, Taramani, Chennai – 600113, Tamil Nadu, India</TextBlock>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

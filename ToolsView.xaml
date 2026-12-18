@@ -1,0 +1,190 @@
+<UserControl
+    x:Class="IPtrace.WinUI3.ToolsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:IPtrace.WinUI3">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,16,24,16" Spacing="12" MaxWidth="1100" HorizontalAlignment="Left">
+
+            <StackPanel Spacing="2">
+                <TextBlock Text="Tools" Style="{StaticResource TitleTextBlockStyle}"/>
+                <TextBlock Text="Connect, diagnose, wake and browse the network" Opacity="0.65"/>
+            </StackPanel>
+
+            <!-- Quick connect -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                    CornerRadius="8" Padding="18,14">
+                <StackPanel Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Border Width="36" Height="36" CornerRadius="8" Background="{ThemeResource AccentFillColorSecondaryBrush}">
+                            <FontIcon Glyph="&#xE71B;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Quick Connect" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock Text="HTTP, HTTPS, FTP, RDP, SSH, Telnet, Radmin or RustDesk" FontSize="12" Opacity="0.6"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Protocol" FontSize="12" Opacity="0.65"/>
+                            <ComboBox x:Name="ProtoCombo" Width="140" SelectedIndex="1">
+                                <ComboBoxItem Content="HTTP"/>
+                                <ComboBoxItem Content="HTTPS"/>
+                                <ComboBoxItem Content="FTP"/>
+                                <ComboBoxItem Content="RDP"/>
+                                <ComboBoxItem Content="SSH"/>
+                                <ComboBoxItem Content="Telnet"/>
+                                <ComboBoxItem Content="Radmin"/>
+                                <ComboBoxItem Content="RustDesk"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Host or IP address" FontSize="12" Opacity="0.65"/>
+                            <TextBox x:Name="ToolHost" Width="280" PlaceholderText="192.168.1.10 or server.local"/>
+                        </StackPanel>
+                        <StackPanel x:Name="PortPanel" Spacing="4">
+                            <TextBlock Text="Port (0 = default)" FontSize="12" Opacity="0.65"/>
+                            <NumberBox x:Name="ToolPort" Value="0" Minimum="0" Maximum="65535" Width="110"/>
+                        </StackPanel>
+                        <Button x:Name="ToolConnectBtn" Style="{StaticResource AccentButtonStyle}" Click="ToolConnect_Click"
+                                VerticalAlignment="Bottom" Padding="20,7" Content="Connect"/>
+                    </StackPanel>
+                    <TextBlock x:Name="ToolStatus" FontSize="12.5" Opacity="0.75"
+                               Text="Pick a protocol and target, then press Connect."/>
+                </StackPanel>
+            </Border>
+
+            <!-- Ping -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                    CornerRadius="8" Padding="18,14">
+                <StackPanel Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Border Width="36" Height="36" CornerRadius="8" Background="{ThemeResource AccentFillColorSecondaryBrush}">
+                            <FontIcon Glyph="&#xE701;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Ping" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock Text="Reachability and round-trip latency" FontSize="12" Opacity="0.6"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Host or IP address" FontSize="12" Opacity="0.65"/>
+                            <TextBox x:Name="PingHost" Width="280" PlaceholderText="192.168.1.1"/>
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Packets" FontSize="12" Opacity="0.65"/>
+                            <NumberBox x:Name="PingCount" Value="4" Minimum="1" Maximum="20" Width="90"/>
+                        </StackPanel>
+                        <Button x:Name="PingRunBtn" Click="PingRun_Click" VerticalAlignment="Bottom" Padding="16,7" Content="Run ping"/>
+                    </StackPanel>
+                    <TextBlock x:Name="PingStatus" FontSize="12.5" Opacity="0.8" TextWrapping="Wrap"/>
+                    <TextBox x:Name="PingOutput" IsReadOnly="True" AcceptsReturn="True" Height="150"
+                             FontFamily="Consolas" FontSize="12.5"
+                             PlaceholderText="Results appear here\u2026"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Traceroute -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                    CornerRadius="8" Padding="18,14">
+                <StackPanel Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Border Width="36" Height="36" CornerRadius="8" Background="{ThemeResource AccentFillColorSecondaryBrush}">
+                            <FontIcon Glyph="&#xE895;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Traceroute" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock Text="Path and hop-by-hop latency to a host" FontSize="12" Opacity="0.6"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Host or IP address" FontSize="12" Opacity="0.65"/>
+                            <TextBox x:Name="TraceHost" Width="280" PlaceholderText="8.8.8.8"/>
+                        </StackPanel>
+                        <Button x:Name="TraceRunBtn" Click="TraceRun_Click" VerticalAlignment="Bottom" Padding="16,7" Content="Run traceroute"/>
+                        <Button x:Name="TraceStopBtn" Click="TraceStop_Click" IsEnabled="False" VerticalAlignment="Bottom" Padding="16,7" Content="Stop"/>
+                    </StackPanel>
+                    <TextBlock x:Name="TraceStatus" FontSize="12.5" Opacity="0.8" TextWrapping="Wrap"/>
+                    <TextBox x:Name="TraceOutput" IsReadOnly="True" AcceptsReturn="True" Height="180"
+                             FontFamily="Consolas" FontSize="12.5"
+                             PlaceholderText="Hops appear here as they are reached\u2026"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Wake-on-LAN -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                    CornerRadius="8" Padding="18,14">
+                <StackPanel Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Border Width="36" Height="36" CornerRadius="8" Background="{ThemeResource AccentFillColorSecondaryBrush}">
+                            <FontIcon Glyph="&#xE945;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Wake-on-LAN" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock Text="Send a magic packet to power on a machine" FontSize="12" Opacity="0.6"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="MAC address" FontSize="12" Opacity="0.65"/>
+                            <TextBox x:Name="WolMac" Width="220" PlaceholderText="AA-BB-CC-DD-EE-FF"/>
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Target IP (optional)" FontSize="12" Opacity="0.65"/>
+                            <TextBox x:Name="WolTarget" Width="220" PlaceholderText="directed broadcast / host IP"/>
+                        </StackPanel>
+                        <Button x:Name="WolSendBtn" Style="{StaticResource AccentButtonStyle}" Click="WolSend_Click"
+                                VerticalAlignment="Bottom" Padding="16,7" Content="Send magic packet"/>
+                    </StackPanel>
+                    <TextBlock x:Name="WolStatus" FontSize="12.5" Opacity="0.75"
+                               Text="The target machine must have Wake-on-LAN enabled in its BIOS/adapter settings."/>
+                </StackPanel>
+            </Border>
+
+            <!-- Network shares -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                    CornerRadius="8" Padding="18,14">
+                <StackPanel Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Border Width="36" Height="36" CornerRadius="8" Background="{ThemeResource AccentFillColorSecondaryBrush}">
+                            <FontIcon Glyph="&#xE8B7;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Network shares" FontSize="15" FontWeight="SemiBold"/>
+                            <TextBlock Text="Browse shared folders and printers on a machine" FontSize="12" Opacity="0.6"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Host or IP address" FontSize="12" Opacity="0.65"/>
+                            <TextBox x:Name="SharesHost" Width="280" PlaceholderText="192.168.1.10"/>
+                        </StackPanel>
+                        <Button x:Name="SharesRunBtn" Click="SharesRun_Click" VerticalAlignment="Bottom" Padding="16,7" Content="Enumerate shares"/>
+                    </StackPanel>
+                    <ListView x:Name="SharesList" Height="200" IsItemClickEnabled="True" ItemClick="Share_Open">
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="local:ShareInfo">
+                                <Grid ColumnDefinitions="200,90,*" Padding="0,4">
+                                    <TextBlock Grid.Column="0" Text="{x:Bind Name}" FontWeight="SemiBold"/>
+                                    <TextBlock Grid.Column="1" Text="{x:Bind TypeText}" Opacity="0.7"/>
+                                    <TextBlock Grid.Column="2" Text="{x:Bind Remark}" Opacity="0.7" TextTrimming="CharacterEllipsis"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                    <TextBlock x:Name="SharesStatus" FontSize="12.5" Opacity="0.75"
+                               Text="Click a share to open it in Explorer."/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

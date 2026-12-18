@@ -1,0 +1,44 @@
+This End-User License Agreement ("Agreement") is a legal agreement between you (either an individual or a single entity, referred to as "User" or "You") and the Council of Scientific & Industrial Research – Structural Engineering Research Centre (CSIR-SERC), Chennai, India ("Licensor" or "CSIR-SERC"), for the software product identified above, which includes computer software, associated media, printed materials, and online or electronic documentation (collectively, the "Software").
+
+By installing, accessing, copying, or otherwise using the Software, you agree to be bound by the terms of this Agreement. If you do not agree to these terms, do not install, access, or use the Software.
+
+1. Ownership and Intellectual Property Rights
+
+The Software is licensed, not sold. CSIR-SERC is the sole and exclusive owner of all right, title, and interest in and to the Software, including all source code, object code, architecture, interfaces, documentation, and all associated intellectual property rights (including copyrights, patents, trade secrets, and trademarks). All rights not expressly granted to you under this Agreement are strictly reserved by CSIR-SERC (All Rights Reserved). The Software is protected by the Indian Copyright Act, 1957, and applicable international intellectual property treaties.
+
+2. Grant of License
+
+Subject to your compliance with this Agreement, CSIR-SERC grants you a limited, non-exclusive, non-transferable, non-sublicensable, and revocable license to access and use the Software solely for its intended institutional, operational, or authorized purpose.
+
+3. Restrictions
+
+You shall not, directly or indirectly:
+
+- Copy, reproduce, distribute, publish, sell, lease, rent, lend, or sublicense the Software to any third party without prior written permission from CSIR-SERC.
+- Modify, adapt, translate, or create derivative works based upon the Software.
+- Reverse engineer, decompile, disassemble, or otherwise attempt to derive the source code or underlying algorithms of the Software.
+- Remove, alter, or obscure any copyright, trademark, license, or other proprietary notices displayed within the Software or its documentation.
+- Use the Software in any manner that violates applicable laws, institutional IT security policies, or the Information Technology Act, 2000.
+
+4. Disclaimer of Warranties
+
+The Software is provided on an "AS IS" and "AS AVAILABLE" basis, without warranty of any kind. To the maximum extent permitted by applicable law, CSIR-SERC disclaims all warranties, whether express, implied, or statutory, including but not limited to implied warranties of merchantability, fitness for a particular purpose, accuracy, and non-infringement. CSIR-SERC does not warrant that the Software will be uninterrupted, error-free, or completely secure.
+
+5. Limitation of Liability
+
+In no event shall CSIR-SERC, its Director, scientists, officers, or employees be liable for any direct, indirect, incidental, special, consequential, or punitive damages (including loss of data, revenue, or business interruption) arising out of or in connection with the use or inability to use the Software, even if advised of the possibility of such damages.
+
+6. Termination
+
+This Agreement is effective until terminated. Your rights under this Agreement will terminate automatically without notice if you fail to comply with any of its terms. Upon termination, you must immediately cease all use of the Software and destroy all copies (full or partial) in your possession or control.
+
+7. Governing Law and Jurisdiction
+
+This Agreement shall be governed by and construed in accordance with the laws of India. Any disputes arising out of or in connection with this Agreement shall be subject to the exclusive jurisdiction of the competent courts in Chennai, Tamil Nadu, India.
+
+8. Contact Information
+
+For licensing inquiries, permissions, or support, please contact:
+
+Director, CSIR-SERC
+CSIR Campus, Taramani, Chennai – 600113, Tamil Nadu, India

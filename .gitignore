@@ -1,0 +1,35 @@
+# --- Build output ---
+bin/
+obj/
+publish/
+.dotnet/
+NuGet/
+appdata/
+Microsoft/
+
+# --- Release artifacts (portable zip etc.) ---
+*.zip
+build_release.log
+build_log.txt
+
+# --- Test / capture scaffolding & logs ---
+capture.ps1
+caplog.txt
+capture.log
+runtest.ps1
+shot.ps1
+shots/
+shots_*/
+
+# --- SSH keys (NEVER commit private keys) ---
+SSH/
+
+# --- Embedded Python runtime (used for asset generation, not source) ---
+Python/
+
+# --- OS / editor noise ---
+Thumbs.db
+desktop.ini
+.vs/
+.vscode/
+*.user

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>IPtrace.WinUI3</RootNamespace>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>false</EnableMsixTooling>
+    <WindowsPackageType>None</WindowsPackageType>
+    <!-- Unpackaged app: the Windows App SDK runtime ships inside the output folder, -->
+    <!-- and SelfContained + RuntimeIdentifier bundle the .NET runtime too, so the exe -->
+    <!-- runs on a clean Windows 10/11 x64 machine with zero prerequisites. -->
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Platforms>x64</Platforms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <AssemblyTitle>IPtrace Network Scanner</AssemblyTitle>
+    <Product>IPtrace</Product>
+    <Version>2.1.0</Version>
+    <Description>Local network scanner (Advanced IP Scanner style) built with WinUI 3.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.7.250401001" />
+    <!-- WMI-based remote power control (shutdown / restart) -->
+    <PackageReference Include="System.Management" Version="8.0.0" />
+    <Content Include="Assets\logo.png" CopyToOutputDirectory="PreserveNewest" TargetPath="Assets\logo.png" />
+  </ItemGroup>
+</Project>

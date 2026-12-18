@@ -1,0 +1,50 @@
+<UserControl
+    x:Class="IPtrace.WinUI3.SettingsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer>
+        <StackPanel Margin="24,16,24,8" Spacing="12" MaxWidth="780" HorizontalAlignment="Left">
+            <TextBlock Text="Settings" Style="{StaticResource TitleTextBlockStyle}"/>
+
+            <!-- Appearance -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                    CornerRadius="8" Padding="18,14">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Appearance" FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock Text="App theme" FontSize="12.5" Opacity="0.65"/>
+                    <RadioButtons x:Name="ThemeRadio" SelectionChanged="Theme_Changed">
+                        <RadioButton Content="System default" IsChecked="True" Tag="Default"/>
+                        <RadioButton Content="Light" Tag="Light"/>
+                        <RadioButton Content="Dark" Tag="Dark"/>
+                    </RadioButtons>
+                </StackPanel>
+            </Border>
+
+            <!-- About -->
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                    CornerRadius="8" Padding="18,14">
+                <StackPanel Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="14">
+                        <Border Width="56" Height="56" CornerRadius="12"
+                                Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}">
+                            <Image x:Name="AboutLogo" Width="40" Height="40" Stretch="Uniform"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="IPtrace" FontSize="22" FontWeight="SemiBold"/>
+                            <TextBlock Text="Version 2.1.0 \u00b7 Local network scanner for Windows" Opacity="0.7" FontSize="12.5"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock TextWrapping="Wrap" Opacity="0.8" Margin="0,4,0,0"
+                               Text="Fast multi-threaded LAN discovery with MAC and vendor detection, network shares access, remote connections (RDP, Radmin, RustDesk, SSH, Telnet, web), Wake-on-LAN, remote power control, ping and traceroute diagnostics, and CSV export. Runs portable \u2014 no installation required."/>
+                    <HyperlinkButton x:Name="EulaLink" Content="End-User License Agreement (EULA)"
+                                     Click="Eula_Click" Padding="0" FontSize="13.5" HorizontalAlignment="Left"/>
+                    <TextBlock Text="\u00a9 2026 CSIR-SERC. All Rights Reserved." Opacity="0.6" FontSize="12.5"/>
+                    <TextBlock Text="Made by CSIR-SERC" Opacity="0.6" FontSize="12.5"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
