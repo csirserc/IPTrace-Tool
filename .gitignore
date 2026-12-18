@@ -33,3 +33,6 @@ desktop.ini
 .vs/
 .vscode/
 *.user
+
+# release artifacts are tracked
+!releases/*.zip
